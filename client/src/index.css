@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+/* Los componentes de shadcn que se conservan leen estas variables. */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-border: var(--line);
+  --color-primary: var(--gold);
+  --color-primary-foreground: var(--on-gold);
+  --color-muted: var(--surface-2);
+  --color-muted-foreground: var(--text-2);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--surface-2);
+  --color-popover-foreground: var(--text);
+  --color-accent: var(--gold-soft);
+  --color-accent-foreground: var(--text);
+  --color-destructive: var(--wine);
+  --color-destructive-foreground: var(--text);
+  --color-input: var(--line-strong);
+  --color-ring: var(--gold);
+  --color-secondary: var(--surface-2);
+  --color-secondary-foreground: var(--text);
+}

@@ -1,0 +1,200 @@
+/* ───────────────────────────────────────────────────────────
+   Notas Bíblicas · Scriptorium
+   Sistema de diseño: luz de candela sobre vitela y tinta.
+   Dos temas: «noche» (por defecto) y «pergamino».
+   ─────────────────────────────────────────────────────────── */
+
+:root,
+:root[data-theme="noche"] {
+  color-scheme: dark;
+  --bg: #0d0c0a;
+  --bg-raised: #14120f;
+  --surface: #1a1713;
+  --surface-2: #221e18;
+  --paper: #1f1b15;
+  --paper-edge: rgba(236, 226, 205, 0.07);
+  --line: rgba(236, 226, 205, 0.09);
+  --line-strong: rgba(236, 226, 205, 0.2);
+  --text: #efe7d6;
+  --text-2: #b4aa98;
+  --text-3: #7d7465;
+  --gold: #dcae5e;
+  --gold-strong: #efc274;
+  --gold-soft: rgba(220, 174, 94, 0.14);
+  --gold-line: rgba(220, 174, 94, 0.38);
+  --sage: #93b5a3;
+  --sage-soft: rgba(147, 181, 163, 0.13);
+  --sage-line: rgba(147, 181, 163, 0.34);
+  --wine: #d2695c;
+  --wine-soft: rgba(210, 105, 92, 0.14);
+  --on-gold: #17120a;
+  --scrim: rgba(6, 5, 4, 0.72);
+  --shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+  --glow: radial-gradient(60% 60% at 50% 0%, rgba(220, 174, 94, 0.13), transparent 70%);
+  --mermaid-theme: dark;
+}
+
+:root[data-theme="pergamino"] {
+  color-scheme: light;
+  --bg: #efe6d3;
+  --bg-raised: #f5eedd;
+  --surface: #f8f2e4;
+  --surface-2: #ece2cb;
+  --paper: #fcf8ee;
+  --paper-edge: rgba(60, 44, 20, 0.1);
+  --line: rgba(60, 44, 20, 0.12);
+  --line-strong: rgba(60, 44, 20, 0.26);
+  --text: #211a10;
+  --text-2: #51473a;
+  --text-3: #85796a;
+  --gold: #8f5f14;
+  --gold-strong: #7a500c;
+  --gold-soft: rgba(143, 95, 20, 0.11);
+  --gold-line: rgba(143, 95, 20, 0.42);
+  --sage: #2f6a52;
+  --sage-soft: rgba(47, 106, 82, 0.1);
+  --sage-line: rgba(47, 106, 82, 0.38);
+  --wine: #a3382d;
+  --wine-soft: rgba(163, 56, 45, 0.1);
+  --on-gold: #fff8ea;
+  --scrim: rgba(40, 28, 10, 0.5);
+  --shadow: 0 30px 70px -24px rgba(70, 48, 14, 0.38);
+  --glow: radial-gradient(60% 60% at 50% 0%, rgba(143, 95, 20, 0.1), transparent 70%);
+  --mermaid-theme: default;
+}
+
+:root {
+  --font-display: "Cormorant Garamond Variable", "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-read: "Newsreader Variable", "Newsreader", Georgia, serif;
+  --font-ui: "Hanken Grotesk Variable", "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --gutter: clamp(20px, 5vw, 72px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Barras de desplazamiento discretas */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ——— Piezas compartidas ——— */
+:root[data-theme="noche"],
+:root { --ink: #9aa8bd; }
+:root[data-theme="pergamino"] { --ink: #475a78; }
+
+.wordmark { display: inline-flex; align-items: center; gap: 11px; }
+.wordmark-text { display: flex; flex-direction: column; line-height: 1.05; }
+.wordmark-text small { color: var(--gold); font: 500 9.5px var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; }
+.wordmark-text strong { font: 600 19px var(--font-display); letter-spacing: 0.01em; color: var(--text); }
+
+.theme-toggle {
+  display: grid; width: 38px; height: 38px; place-items: center; flex: none;
+  border: 1px solid var(--line); border-radius: 50%; color: var(--text-2);
+  transition: color 0.3s, border-color 0.3s, background 0.3s, transform 0.2s;
+}
+.theme-toggle:hover { color: var(--gold); border-color: var(--gold-line); background: var(--gold-soft); }
+.theme-toggle:active { transform: scale(0.92); }
+
+.chip { display: inline-flex; align-items: center; padding: 3px 9px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text-2); font: 500 10.5px var(--font-mono); }
+.chip-sage { color: var(--sage); border-color: var(--sage-line); background: var(--sage-soft); }
+
+.label-sage, .label-gold { display: inline-flex; align-items: center; gap: 7px; font: 500 10.5px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; }
+.label-sage { color: var(--sage); }
+.label-gold { color: var(--gold); }
+
+/* ——— Arranque y 404 ——— */
+.boot { display: grid; place-content: center; justify-items: center; gap: 14px; min-height: 100vh; padding: 24px; text-align: center; color: var(--text-2); background: var(--bg); }
+.boot-flame { width: 12px; height: 12px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 6px var(--gold-soft), 0 0 30px var(--gold); animation: ember 2.4s ease-in-out infinite; }
+@keyframes ember { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .55; transform: scale(.8); } }
+.not-found h1 { margin: 0; color: var(--text); font: 500 clamp(32px, 5vw, 56px)/1.05 var(--font-display); }
+.not-found .nf-sub { margin: 0 0 14px; font-family: var(--font-read); }
