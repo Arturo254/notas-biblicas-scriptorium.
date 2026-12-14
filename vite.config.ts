@@ -19,6 +19,7 @@ export default defineConfig({
   publicDir: path.resolve(import.meta.dirname, "client", "public"),
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
+    cssCodeSplit: false,
     emptyOutDir: true,
     target: "es2022",
     chunkSizeWarningLimit: 900,
