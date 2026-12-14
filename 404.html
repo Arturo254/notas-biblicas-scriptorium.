@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es" data-theme="noche">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d0c0a" />
+    <meta name="description" content="Notas Bíblicas · Scriptorium: un escritorio de estudio para escribir, conectar pasajes en Reina-Valera 1909 y trazar diagramas. Tus notas viven en tu dispositivo." />
+    <meta property="og:title" content="Notas Bíblicas · Scriptorium" />
+    <meta property="og:description" content="Estudia la Palabra con calma y con método." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/notas-biblicas-scriptorium./favicon.svg" />
+    <title>Notas Bíblicas — Scriptorium</title>
+    <script>
+      try {
+        var t = localStorage.getItem("notas-biblicas-theme");
+        if (t === "pergamino" || t === "noche") {
+          document.documentElement.dataset.theme = t;
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", t === "noche" ? "#0d0c0a" : "#efe6d3");
+        }
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/notas-biblicas-scriptorium./assets/index-CqE_4M6N.js"></script>
+    <link rel="modulepreload" crossorigin href="/notas-biblicas-scriptorium./assets/editor-CVshOhcC.js">
+    <link rel="modulepreload" crossorigin href="/notas-biblicas-scriptorium./assets/react-Cs1nUq_q.js">
+    <link rel="modulepreload" crossorigin href="/notas-biblicas-scriptorium./assets/motion-BZvc1aac.js">
+    <link rel="stylesheet" crossorigin href="/notas-biblicas-scriptorium./assets/editor-7oN3-GhD.css">
+    <link rel="stylesheet" crossorigin href="/notas-biblicas-scriptorium./assets/motion-BNWJ7Zcm.css">
+    <link rel="stylesheet" crossorigin href="/notas-biblicas-scriptorium./assets/index-ByJvG1t_.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
